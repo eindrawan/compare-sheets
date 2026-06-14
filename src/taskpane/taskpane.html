@@ -1,0 +1,75 @@
+<!-- Copyright (c) Microsoft Corporation. All rights reserved. Licensed under the MIT License. -->
+<!-- This file shows how to design a first-run page that provides a welcome screen to the user about the features of the add-in. -->
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contoso Task Pane Add-in</title>
+
+    <!-- Office JavaScript API (local/offline) -->
+    <script type="text/javascript" src="office/office.js"></script>
+
+    <!-- Fluent UI (local/offline) -->
+    <link rel="stylesheet" href="assets/fabric.min.css" />
+
+    <!-- Template styles -->
+    <link href="taskpane.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body class="ms-font-m ms-welcome ms-Fabric">
+    <header class="ms-welcome__header ms-bgColor-neutralLighter">
+        <img width="90" height="90" src="../../assets/logo-filled.png" alt="Contoso" title="Contoso" />
+        <h1 class="ms-font-su">Welcome</h1>
+        <p>v0.7</p>
+    </header>
+    <section id="sideload-msg" class="ms-welcome__main">
+        <h2 class="ms-font-xl">Please <a target="_blank"
+                href="https://learn.microsoft.com/office/dev/add-ins/testing/test-debug-office-add-ins#sideload-an-office-add-in-for-testing">sideload</a>
+            your add-in to see app body.</h2>
+    </section>
+    <main id="app-body" class="ms-welcome__main" style="display: none;">
+        <h2 class="ms-font-xl">Compare Two Sheets</h2>
+        <p class="ms-font-l">Select two sheets to compare their data.</p>
+        <div class="ms-Grid">
+            <div class="ms-Grid-row">
+                <div class="ms-Grid-col">
+                    <label class="ms-Label">Sheet 1:</label><br />
+                    <select id="sheet1" class="ms-Dropdown"></select>
+                </div>
+                <div class="ms-Grid-col">
+                    <label class="ms-Label">Sheet 2:</label><br />
+                    <select id="sheet2" class="ms-Dropdown"></select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div class="settings-section">
+            <div class="settings-header" id="settings-header">
+                <span>Settings</span>
+                <span class="settings-toggle" id="settings-toggle">▼</span>
+            </div>
+            <div class="settings-content" id="settings-content">
+                <div class="setting-item">
+                    <input type="checkbox" id="treatZeroAsEmpty" checked>
+                    <label for="treatZeroAsEmpty">Treat 0 as empty cell</label>
+                </div>
+            </div>
+        </div>
+
+        <div role="button" id="refresh" class="ms-welcome__action ms-Button ms-Button--primary ms-font-l"
+            style="margin-top: 10px;">
+            <span class="ms-Button-label">Refresh Sheets</span>
+        </div>
+        <div role="button" id="compare" class="ms-welcome__action ms-Button ms-Button--hero ms-font-xl">
+            <span class="ms-Button-label">Compare Sheets</span>
+        </div>
+        <div id="results" class="ms-font-m" style="margin-top: 20px;"></div>
+    </main>
+</body>
+
+</html>
